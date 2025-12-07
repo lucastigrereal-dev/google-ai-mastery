@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google AI Mastery - Instituto Rodovanski</title>
+    <style>
+        :root {
+            --primary: #208080;
+            --primary-dark: #1a6666;
+            --primary-light: #2ba3a3;
+            --accent: #ff6b35;
+            --accent-dark: #e55a2b;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --white: #ffffff;
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #868e96;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-800);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-pill {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-pill .icon {
+            font-size: 1.1rem;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-tabs {
+            background: var(--white);
+            display: flex;
+            border-bottom: 2px solid var(--gray-200);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-tab {
+            padding: 16px 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gray-600);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--gray-50);
+        }
+
+        .nav-tab .tab-icon {
+            font-size: 1.1rem;
+        }
+
+        /* ========== LAYOUT ========== */
+        .app-container {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            padding: 20px;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .user-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 12px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        .user-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .user-level {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .user-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .user-stat {
+            background: rgba(255,255,255,0.15);
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+        }
+
+        .user-stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .user-stat-label {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-500);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .trail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .trail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .trail-item:hover {
+            background: var(--gray-100);
+            border-color: var(--primary-light);
+        }
+
+        .trail-item.active {
+            background: rgba(32, 128, 128, 0.1);
+            border-color: var(--primary);
+        }
+
+        .trail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .trail-info {
+            flex: 1;
+        }
+
+        .trail-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .trail-progress-bar {
+            height: 4px;
+            background: var(--gray-300);
+            border-radius: 2px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .trail-progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+
+        .streak-card {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: var(--white);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .streak-icon {
+            font-size: 2rem;
+        }
+
+        .streak-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .streak-info p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gray-600);
+        }
+
+        /* ========== CARDS ========== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            border: 1px solid var(--gray-200);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        /* ========== DASHBOARD ========== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card.accent {
+            border-left-color: var(--accent);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--success);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: rgba(32, 128, 128, 0.1);
+        }
+
+        .stat-card.accent .stat-icon {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .stat-card.success .stat-icon {
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .stat-card.warning .stat-icon {
+            background: rgba(243, 156, 18, 0.1);
+        }
+
+        .stat-content h3 {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .stat-content .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar-large {
+            height: 12px;
+            background: var(--gray-200);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill-large {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        /* ========== LESSONS ========== */
+        .lessons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .lesson-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .lesson-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .lesson-card.completed {
+            background: rgba(39, 174, 96, 0.05);
+            border-color: var(--success);
+        }
+
+        .lesson-card.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .lesson-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .lesson-card.completed .lesson-number {
+            background: var(--success);
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .lesson-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .lesson-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .lesson-xp {
+            background: var(--accent);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .difficulty-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .difficulty-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-300);
+        }
+
+        .difficulty-dot.filled {
+            background: var(--warning);
+        }
+
+        /* ========== LESSON MODAL ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: var(--white);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .lesson-section {
+            margin-bottom: 24px;
+        }
+
+        .lesson-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson-section p {
+            color: var(--gray-700);
+            line-height: 1.7;
+        }
+
+        .concept-box {
+            background: rgba(32, 128, 128, 0.08);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 12px 0;
+        }
+
+        .example-box {
+            background: rgba(255, 107, 53, 0.08);
+            border-left: 4px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 12px 0;
+        }
+
+        /* ========== QUIZ ========== */
+        .quiz-container {
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-top: 20px;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            background: var(--white);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: rgba(32, 128, 128, 0.05);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(32, 128, 128, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(231, 76, 60, 0.1);
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .quiz-option.selected .option-letter {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.success {
+            background: rgba(39, 174, 96, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .quiz-feedback.error {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        .modal-footer {
+            padding: 20px 24px;
+            background: var(--gray-50);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== BADGES ========== */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .badge-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 2px solid var(--gray-200);
+        }
+
+        .badge-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .badge-card.unlocked {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.03);
+        }
+
+        .badge-card.locked {
+            opacity: 0.6;
+        }
+
+        .badge-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 16px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .badge-card.locked .badge-icon {
+            background: var(--gray-400);
+            filter: grayscale(100%);
+        }
+
+        .badge-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .badge-description {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+        }
+
+        .badge-xp {
+            background: var(--accent);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-progress {
+            margin-top: 12px;
+        }
+
+        .badge-progress-text {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+
+        /* ========== RANKING ========== */
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .ranking-table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .ranking-table th:first-child {
+            border-radius: var(--radius-sm) 0 0 0;
+        }
+
+        .ranking-table th:last-child {
+            border-radius: 0 var(--radius-sm) 0 0;
+        }
+
+        .ranking-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .ranking-table tr:hover {
+            background: var(--gray-50);
+        }
+
+        .ranking-table tr.current-user {
+            background: rgba(32, 128, 128, 0.1);
+            font-weight: 600;
+        }
+
+        .rank-position {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            background: var(--gray-200);
+        }
+
+        .rank-position.gold {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: var(--white);
+        }
+
+        .rank-position.silver {
+            background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+            color: var(--white);
+        }
+
+        .rank-position.bronze {
+            background: linear-gradient(135deg, #CD7F32 0%, #B87333 100%);
+            color: var(--white);
+        }
+
+        /* ========== AUTOMATIONS ========== */
+        .automation-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--gray-200);
+            transition: var(--transition);
+        }
+
+        .automation-card:hover {
+            border-color: var(--primary-light);
+        }
+
+        .automation-card.done {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.03);
+        }
+
+        .automation-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--gray-400);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .automation-checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+            color: var(--white);
+        }
+
+        .automation-info {
+            flex: 1;
+        }
+
+        .automation-name {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .automation-meta {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            display: flex;
+            gap: 16px;
+        }
+
+        .automation-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .automation-status.planned {
+            background: var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        .automation-status.in_progress {
+            background: rgba(243, 156, 18, 0.15);
+            color: var(--warning);
+        }
+
+        .automation-status.done {
+            background: rgba(39, 174, 96, 0.15);
+            color: var(--success);
+        }
+
+        /* ========== RUBRICS ========== */
+        .rubric-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .rubric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .rubric-criteria {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .criteria-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+        }
+
+        .criteria-name {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .criteria-score {
+            display: flex;
+            gap: 8px;
+        }
+
+        .criteria-level {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-300);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .criteria-level:hover {
+            border-color: var(--primary);
+        }
+
+        .criteria-level.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* ========== CONFIG ========== */
+        .config-section {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .config-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--gray-700);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .danger-zone {
+            border: 2px solid var(--danger);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            background: rgba(231, 76, 60, 0.03);
+        }
+
+        .danger-zone h4 {
+            color: var(--danger);
+            margin-bottom: 12px;
+        }
+
+        /* ========== NOTIFICATIONS ========== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .notification.info {
+            border-left: 4px solid var(--primary);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--gray-200);
+                max-height: 300px;
+            }
+
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-stats {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-tabs {
+                justify-content: flex-start;
+            }
+
+            .nav-tab {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                margin: 10px;
+                max-height: calc(100vh - 20px);
+            }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease;
+        }
+
+        .animate-pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        .animate-shake {
+            animation: shake 0.3s ease;
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-400);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🚀</span>
+            <div class="logo-text">
+                <h1>Google AI Mastery</h1>
+                <span>Instituto Rodovanski</span>
+            </div>
+        </div>
+        <div class="header-stats">
+            <div class="stat-pill">
+                <span class="icon">⭐</span>
+                <span id="header-xp">0 XP</span>
+            </div>
+            <div class="stat-pill">
+                <span class="icon">🎯</span>
+                <span id="header-level">Nível 1</span>
+            </div>
+            <div class="stat-pill">
+                <span class="icon">🔥</span>
+                <span id="header-streak">0 dias</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-section="dashboard">
+            <span class="tab-icon">📊</span> Dashboard
+        </button>
+        <button class="nav-tab" data-section="aulas">
+            <span class="tab-icon">📚</span> Aulas
+        </button>
+        <button class="nav-tab" data-section="quizzes">
+            <span class="tab-icon">❓</span> Quizzes
+        </button>
+        <button class="nav-tab" data-section="ranking">
+            <span class="tab-icon">🏆</span> Ranking
+        </button>
+        <button class="nav-tab" data-section="badges">
+            <span class="tab-icon">🎖️</span> Badges
+        </button>
+        <button class="nav-tab" data-section="rubricas">
+            <span class="tab-icon">📋</span> Rubricas
+        </button>
+        <button class="nav-tab" data-section="automacoes">
+            <span class="tab-icon">⚡</span> Automações
+        </button>
+        <button class="nav-tab" data-section="config">
+            <span class="tab-icon">⚙️</span> Config
+        </button>
+    </nav>
+
+    <!-- APP CONTAINER -->
+    <div class="app-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="user-card">
+                <div class="user-avatar" id="user-avatar">👤</div>
+                <div class="user-name" id="user-name">Usuário</div>
+                <div class="user-level" id="user-level-text">Iniciante</div>
+                <div class="user-stats-grid">
+                    <div class="user-stat">
+                        <span class="user-stat-value" id="sidebar-xp">0</span>
+                        <span class="user-stat-label">XP Total</span>
+                    </div>
+                    <div class="user-stat">
+                        <span class="user-stat-value" id="sidebar-level">1</span>
+                        <span class="user-stat-label">Nível</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h4 class="sidebar-title">Trilhas</h4>
+                <div class="trail-list" id="trail-list">
+                    <!-- Trails will be rendered here -->
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="streak-card">
+                    <span class="streak-icon">🔥</span>
+                    <div class="streak-info">
+                        <h4 id="streak-days">0 dias</h4>
+                        <p>Streak atual</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- DASHBOARD SECTION -->
+            <section id="section-dashboard" class="section active">
+                <div class="section-header">
+                    <h2 class="section-title">📊 Dashboard</h2>
+                    <p class="section-subtitle">Acompanhe seu progresso no Google AI Mastery</p>
+                </div>
+
+                <div class="dashboard-grid" id="dashboard-stats">
+                    <!-- Stats will be rendered here -->
+                </div>
+
+                <div class="progress-section">
+                    <div class="card">
+                        <div class="progress-header">
+                            <h3>Progresso Geral</h3>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-large">
+                            <div class="progress-fill-large" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🎯 Próxima Lição Recomendada</h3>
+                    </div>
+                    <div id="next-lesson">
+                        <!-- Next lesson will be rendered here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🎖️ Badges Recentes</h3>
+                    </div>
+                    <div id="recent-badges">
+                        <!-- Recent badges will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- AULAS SECTION -->
+            <section id="section-aulas" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📚 Aulas</h2>
+                    <p class="section-subtitle">Aprenda Google AI passo a passo</p>
+                </div>
+                <div class="lessons-container" id="lessons-container">
+                    <!-- Lessons will be rendered here -->
+                </div>
+            </section>
+
+            <!-- QUIZZES SECTION -->
+            <section id="section-quizzes" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">❓ Quizzes</h2>
+                    <p class="section-subtitle">Teste seus conhecimentos</p>
+                </div>
+                <div id="quizzes-container">
+                    <!-- Quizzes will be rendered here -->
+                </div>
+            </section>
+
+            <!-- RANKING SECTION -->
+            <section id="section-ranking" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🏆 Ranking</h2>
+                    <p class="section-subtitle">Veja sua posição no leaderboard</p>
+                </div>
+                <div class="card">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Usuário</th>
+                                <th>XP</th>
+                                <th>Nível</th>
+                                <th>Badges</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ranking-body">
+                            <!-- Ranking will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- BADGES SECTION -->
+            <section id="section-badges" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">🎖️ Badges</h2>
+                    <p class="section-subtitle">Conquiste todos os badges!</p>
+                </div>
+                <div class="badges-grid" id="badges-grid">
+                    <!-- Badges will be rendered here -->
+                </div>
+            </section>
+
+            <!-- RUBRICAS SECTION -->
+            <section id="section-rubricas" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">📋 Rubricas de Avaliação</h2>
+                    <p class="section-subtitle">Critérios de avaliação por trilha</p>
+                </div>
+                <div id="rubricas-container">
+                    <!-- Rubricas will be rendered here -->
+                </div>
+            </section>
+
+            <!-- AUTOMACOES SECTION -->
+            <section id="section-automacoes" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">⚡ Automações</h2>
+                    <p class="section-subtitle">Automações para implementar no Instituto</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tempo Total Economizado</h3>
+                        <span id="time-saved" style="font-size: 1.5rem; font-weight: 700; color: var(--success);">0h/semana</span>
+                    </div>
+                </div>
+                <div id="automacoes-container">
+                    <!-- Automations will be rendered here -->
+                </div>
+            </section>
+
+            <!-- CONFIG SECTION -->
+            <section id="section-config" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">⚙️ Configurações</h2>
+                    <p class="section-subtitle">Personalize sua experiência</p>
+                </div>
+
+                <div class="config-section">
+                    <h3>👤 Perfil</h3>
+                    <div class="form-group">
+                        <label for="config-name">Nome</label>
+                        <input type="text" id="config-name" placeholder="Seu nome">
+                    </div>
+                    <button class="btn btn-primary" id="save-profile">💾 Salvar Perfil</button>
+                </div>
+
+                <div class="config-section">
+                    <h3>📤 Exportar Dados</h3>
+                    <p style="margin-bottom: 16px; color: var(--gray-600);">Exporte seu progresso em formato JSON</p>
+                    <button class="btn btn-outline" id="export-data">📥 Exportar JSON</button>
+                </div>
+
+                <div class="config-section danger-zone">
+                    <h4>⚠️ Zona de Perigo</h4>
+                    <p style="margin-bottom: 16px;">Esta ação não pode ser desfeita.</p>
+                    <button class="btn" style="background: var(--danger); color: white;" id="reset-progress">🗑️ Resetar Progresso</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- LESSON MODAL -->
+    <div class="modal-overlay" id="lesson-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-title">Título da Lição</h2>
+                    <p id="modal-trail">Trilha 1 - IA Fundamental</p>
+                </div>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="lesson-section">
+                    <h3>💡 Conceito</h3>
+                    <div class="concept-box" id="modal-concept">
+                        <!-- Concept will be rendered here -->
+                    </div>
+                </div>
+                <div class="lesson-section">
+                    <h3>🏢 Exemplo Prático - Instituto Rodovanski</h3>
+                    <div class="example-box" id="modal-example">
+                        <!-- Example will be rendered here -->
+                    </div>
+                </div>
+                <div class="quiz-container" id="modal-quiz">
+                    <h3 style="margin-bottom: 16px;">📝 Quiz</h3>
+                    <p class="quiz-question" id="quiz-question"></p>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options will be rendered here -->
+                    </div>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <span id="modal-xp" style="font-weight: 700; color: var(--accent);">+10 XP</span>
+                </div>
+                <button class="btn btn-primary" id="complete-lesson" disabled>✅ Completar Lição</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification">
+        <span id="notification-icon">✅</span>
+        <span id="notification-message">Mensagem</span>
+    </div>
+
+    <!-- PLACEHOLDER FOR SCRIPTS -->
+    <script id="data-script">
+        // DATA.JS will be inserted here
+    </script>
+    <script id="main-script">
+        // MAIN.JS will be inserted here
+    </script>
+</body>
+</html>
